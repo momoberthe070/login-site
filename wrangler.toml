@@ -1,0 +1,17 @@
+name = "fire-zone"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+BTC_ADDRESS = "bc1qtrnfq9rxe8vrd0fpf70pewlek2ap3jdeuahl5f"
+PRICE_USD = "100"
+CONFIRMATIONS_REQUIRED = "2"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fire-zone-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[triggers]
+crons = ["* * * * *"]
