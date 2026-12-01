@@ -11,7 +11,7 @@ CONFIRMATIONS_REQUIRED = "2"
 [[d1_databases]]
 binding = "DB"
 database_name = "fire-zone-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "afb237e8-9663-4df6-8093-38d390e33c64"
 
 [triggers]
 crons = ["* * * * *"]
