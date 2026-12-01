@@ -140,8 +140,17 @@ export default {
     if (request.method === "GET" && url.pathname === "/register-webhook") {
       if (!env.SETUP_KEY || url.searchParams.get("key") !== env.SETUP_KEY) return new Response("Unauthorized",{status:401});
       const webhook = `${url.origin}/telegram/${env.WEBHOOK_PATH}`;
-      const result = await telegram(env,"setWebhook",{url:webhook,secret_token:env.TELEGRAM_WEBHOOK_SECRET,allowed_updates:["message","callback_query"]});
-      return reply({ok:true,webhook,result});
+      const try {
+  const result = await telegram(env,"setWebhook",{
+    url:webhook,
+    secret_token:env.TELEGRAM_WEBHOOK_SECRET,
+    allowed_updates:["message","callback_query"]
+  });
+  return reply({ok:true,webhook,result});
+} catch(e) {
+  console.error("WEBHOOK ERROR:", e);
+  return reply({ok:false,error:String(e.message || e)},500);
+});
     }
     if (request.method === "POST" && url.pathname === `/telegram/${env.WEBHOOK_PATH}`) {
       if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.TELEGRAM_WEBHOOK_SECRET) return new Response("Unauthorized",{status:401});
